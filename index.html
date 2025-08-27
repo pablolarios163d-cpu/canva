@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Dancing+Script:wght@400..700&family=Luckiest+Guy&family=Oswald:wght@700&family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+    <style>
+         body{
+          background-color: rgb(90, 0, 23);
+
+            .chewy-regular{
+            font-family: "Chewy", system-ui;
+            font-weight: 400;
+            font-style: normal;
+            }
+            display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh; /* Hace que el body ocupe toda la altura de la ventana */
+    margin: 0; /* Quita márgenes por defecto */
+           
+        }
+        canvas {
+            border: 3px solid rgb(255, 251, 0);
+            background-color:rgba(190, 0, 0, 0.815);
+           
+        }
+    </style>
+    <script>
+         var x = 0;
+        var y = 0;
+        var dx = 5;
+        var dy = 3;
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            console.log('animando');
+
+            var canvas = document.getElementById("micanvas");
+            var context = canvas.getContext("2d");
+
+           
+            context.clearRect(0, 0, innerWidth, innerHeight);
+
+           
+            context.fillStyle = "Gold";
+            context.fillRect(255,200 ,290 ,100);
+            context.fillRect(350,200 ,140 ,100);
+            context.fillRect(210,330 ,380,60);
+            context.fillRect(270,180 ,260 ,100);
+             context.fillRect(200,330 ,400,50);
+             context.fillRect(210,320 ,380,60);
+
+            
+
+            
+            context.fillStyle = "maroon";
+             context.fillRect(250,290 ,300,50);
+
+
+
+                
+            context.fillStyle = "yellow";
+          context.fillRect(255,200 ,15 ,90);
+          context.fillRect(270,180 ,20 ,20);
+           context.fillRect(210,320 ,40,70);
+           context.fillRect(200,330 ,10,50);
+           context.fillRect(200,340 ,100,10);
+           context.fillRect(200,350 ,110,10);
+           context.fillRect(200,360 ,120,10);
+           context.fillRect(200,370 ,130,10);
+           context.fillRect(210,380 ,130,10);
+
+             context.fillStyle = "red";
+             context.fillRect(250,290 ,30,50);
+
+
+
+           
+           
+           //(posicion x, posicion y,tamano x, tamano y )
+
+
+
+
+            context.font = '30pt Arial';
+            context.fillStyle = 'White';
+            context.fillText('GOMA GOMAAAA!!!', x, y);
+
+
+           
+            if (x > 800 - 200 || x < 0) dx = -dx;
+            if (y > 600 - 150 || y < 0) dy = -dy;
+
+           
+            x += dx;
+            y += dy;
+        }
+        animate();
+    </script>
+</head>
+<body>
+    <canvas id="micanvas" width="800" height="600" ></canvas>
+</body>
+</html>
